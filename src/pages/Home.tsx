@@ -15,7 +15,7 @@ function formatTime(seconds: number): string {
 }
 
 export function Home() {
-  const { timeLeft, isRunning, completedPomodoros, status, settings, toggleTimer, reset, skipToNext } =
+  const { timeLeft, isRunning, completedPomodoros, status, settings, toggleTimer, reset, resetPomodoroCount, skipToNext } =
     useTimer();
   const { toggleSettings } = useTimerStore();
 
@@ -62,7 +62,8 @@ export function Home() {
         <TimerControls
           isRunning={isRunning}
           onToggle={toggleTimer}
-          onReset={reset}
+          onResetTime={reset}
+          onResetPomodoros={resetPomodoroCount}
           onSkip={skipToNext}
         />
 

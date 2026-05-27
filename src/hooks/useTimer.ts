@@ -84,8 +84,17 @@ export function useTimer() {
     setTimeLeft(durationMap[status] * 60);
   };
 
+  const resetPomodoroCount = () => {
+    resetPomodoros();
+  };
+
   const skipToNext = () => {
     setIsRunning(false);
+    // If skipping from focus, count the pomodoro first
+    const currentStatus = store.getState().status;
+    if (currentStatus === 'focus') {
+      incrementPomodoros();
+    }
     switchToNext();
   };
 
@@ -97,6 +106,7 @@ export function useTimer() {
     settings,
     toggleTimer,
     reset,
+    resetPomodoroCount,
     skipToNext,
   };
 }

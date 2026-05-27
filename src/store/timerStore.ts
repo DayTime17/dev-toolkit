@@ -88,11 +88,23 @@ export const useTimerStore = create<TimerState>((set, get) => ({
   },
 
   switchToNext: () => {
-    const { completedPomodoros, settings } = get();
-    const nextStatus: TimerStatus =
-      completedPomodoros > 0 && completedPomodoros % 4 === 0
-        ? 'longBreak'
-        : 'shortBreak';
+    const { status, completedPomodoros, settings } = get();
+    let nextStatus: TimerStatus;
+    // Determine what pomodoro count to use for long break check
+    // If current status is focus, we're about to complete one, so add 1
+    const effectivePomodoros = status === 'focus'
+      ? completedPomodoros + 1
+      : completedPomodoros;
+    if (status === 'focus') {
+      // After focus, switch to break
+      nextStatus =
+        effectivePomodoros > 0 && effectivePomodoros % 4 === 0
+          ? 'longBreak'
+          : 'shortBreak';
+    } else {
+      // After break, switch back to focus
+      nextStatus = 'focus';
+    }
     const durationMap = {
       focus: settings.focusDuration,
       shortBreak: settings.shortBreakDuration,
