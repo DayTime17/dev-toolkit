@@ -42,6 +42,21 @@ export interface ComponentPosition {
   height?: number;
 }
 
+export const DEFAULT_COMPONENT_POSITIONS: Record<string, ComponentPosition> = {
+  statusBadge: { x: 50, y: 100 },
+  timerCircle: { x: 50, y: 50 },
+  timerControls: { x: 50, y: 70 },
+  pomodoroCounter: { x: 50, y: 85 },
+  recordsButton: { x: 20, y: 20 },
+  settingsButton: { x: 90, y: 20 },
+  settingsModal: { x: 50, y: 50, width: 500 },
+  recordsModal: { x: 50, y: 50, width: 600 },
+  wallpaperModal: { x: 50, y: 50, width: 500 },
+  tagSelector: { x: 50, y: 80 },
+};
+
+const MODAL_COMPONENTS = ['settingsModal', 'recordsModal', 'wallpaperModal'];
+
 interface TimerState {
   status: TimerStatus;
   timeLeft: number;
@@ -119,11 +134,20 @@ const fixComponentPositions = (positions: Record<string, ComponentPosition>): Re
   const fixed: Record<string, ComponentPosition> = { ...positions };
   for (const key of Object.keys(fixed)) {
     const pos = fixed[key];
-    if (pos.x > 100 || pos.x < 0) {
-      fixed[key] = { ...pos, x: 50 };
-    }
-    if (pos.y > 100 || pos.y < 0) {
-      fixed[key] = { ...pos, y: 50 };
+    if (MODAL_COMPONENTS.includes(key)) {
+      if (pos.x < 0 || pos.x > window.innerWidth - (pos.width || 300)) {
+        fixed[key] = { ...pos, x: DEFAULT_COMPONENT_POSITIONS[key].x };
+      }
+      if (pos.y < 0 || pos.y > window.innerHeight - 200) {
+        fixed[key] = { ...pos, y: DEFAULT_COMPONENT_POSITIONS[key].y };
+      }
+    } else {
+      if (pos.x > 100 || pos.x < 0) {
+        fixed[key] = { ...pos, x: DEFAULT_COMPONENT_POSITIONS[key].x };
+      }
+      if (pos.y > 100 || pos.y < 0) {
+        fixed[key] = { ...pos, y: DEFAULT_COMPONENT_POSITIONS[key].y };
+      }
     }
   }
   return fixed;
@@ -145,18 +169,7 @@ export const useTimerStore = create<TimerState>()(
       selectedDate: null,
       tags: ['工作', '学习', '阅读', '写作'],
       currentTag: '',
-      componentPositions: {
-        statusBadge: { x: 50, y: 100 },
-        timerCircle: { x: 50, y: 50 },
-        timerControls: { x: 50, y: 70 },
-        pomodoroCounter: { x: 50, y: 85 },
-        recordsButton: { x: 20, y: 20 },
-        settingsButton: { x: 90, y: 20 },
-        settingsModal: { x: 50, y: 50, width: 500 },
-        recordsModal: { x: 50, y: 50, width: 600 },
-        wallpaperModal: { x: 50, y: 50, width: 500 },
-        tagSelector: { x: 50, y: 80 },
-      },
+      componentPositions: DEFAULT_COMPONENT_POSITIONS,
       activeModal: null,
 
       setStatus: (status) => set({ status }),
@@ -301,24 +314,13 @@ export const useTimerStore = create<TimerState>()(
 
       resetComponentPositions: () =>
         set({
-          componentPositions: {
-            statusBadge: { x: 50, y: 100 },
-            timerCircle: { x: 50, y: 50 },
-            timerControls: { x: 50, y: 70 },
-            pomodoroCounter: { x: 50, y: 85 },
-            recordsButton: { x: 20, y: 20 },
-            settingsButton: { x: 90, y: 20 },
-            settingsModal: { x: 50, y: 50, width: 500 },
-            recordsModal: { x: 50, y: 50, width: 600 },
-            wallpaperModal: { x: 50, y: 50, width: 500 },
-            tagSelector: { x: 50, y: 80 },
-          },
+          componentPositions: DEFAULT_COMPONENT_POSITIONS,
         }),
 
       setActiveModal: (modalId) => set({ activeModal: modalId }),
     }),
     {
-      name: 'pomodoro-timer-storage',
+      name: 'pomodoro-timer-storage-v2',
       merge: (persistedState: Partial<TimerState>, currentState: TimerState) => {
         if (persistedState.componentPositions) {
           persistedState.componentPositions = fixComponentPositions(persistedState.componentPositions);
