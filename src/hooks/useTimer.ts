@@ -10,18 +10,29 @@ export function useTimer() {
     isRunning,
     completedPomodoros,
     settings,
+    currentTag,
     setStatus,
     setTimeLeft,
     setIsRunning,
     incrementPomodoros,
     resetPomodoros,
     switchToNext,
+    addRecord,
   } = store();
 
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const prevStatusRef = useRef<TimerStatus>(status);
+  const startTimeRef = useRef<string | null>(null);
+  const sessionStartTimeRef = useRef<number>(0);
 
-  // Detect status change (phase transition)
+  useEffect(() => {
+    if (isRunning && status === 'focus' && !startTimeRef.current) {
+      const now = new Date();
+      startTimeRef.current = now.toTimeString().slice(0, 5);
+      sessionStartTimeRef.current = now.getTime();
+    }
+  }, [isRunning, status]);
+
   useEffect(() => {
     if (prevStatusRef.current !== status) {
       prevStatusRef.current = status;
@@ -31,18 +42,30 @@ export function useTimer() {
     }
   }, [status, settings.soundEnabled]);
 
-  // Timer countdown logic
   useEffect(() => {
     if (isRunning) {
       intervalRef.current = setInterval(() => {
         const currentTime = store.getState().timeLeft;
         if (currentTime <= 1) {
-          // Time's up
           clearInterval(intervalRef.current!);
           setIsRunning(false);
 
           if (status === 'focus') {
             incrementPomodoros();
+            
+            if (startTimeRef.current) {
+              const endTime = new Date();
+              const durationMinutes = Math.round((endTime.getTime() - sessionStartTimeRef.current) / 60000);
+              
+              addRecord({
+                date: new Date().toISOString().split('T')[0],
+                startTime: startTimeRef.current,
+                endTime: endTime.toTimeString().slice(0, 5),
+                duration: durationMinutes > 0 ? durationMinutes : settings.focusDuration,
+                tag: currentTag,
+              });
+            }
+            startTimeRef.current = null;
           }
 
           if (settings.autoNext) {
@@ -76,6 +99,7 @@ export function useTimer() {
 
   const reset = () => {
     setIsRunning(false);
+    startTimeRef.current = null;
     const durationMap: Record<TimerStatus, number> = {
       focus: settings.focusDuration,
       shortBreak: settings.shortBreakDuration,
@@ -90,10 +114,23 @@ export function useTimer() {
 
   const skipToNext = () => {
     setIsRunning(false);
-    // If skipping from focus, count the pomodoro first
     const currentStatus = store.getState().status;
     if (currentStatus === 'focus') {
       incrementPomodoros();
+      
+      if (startTimeRef.current) {
+        const endTime = new Date();
+        const durationMinutes = Math.round((endTime.getTime() - sessionStartTimeRef.current) / 60000);
+        
+        addRecord({
+          date: new Date().toISOString().split('T')[0],
+          startTime: startTimeRef.current,
+          endTime: endTime.toTimeString().slice(0, 5),
+          duration: durationMinutes > 0 ? durationMinutes : settings.focusDuration,
+          tag: currentTag,
+        });
+      }
+      startTimeRef.current = null;
     }
     switchToNext();
   };
@@ -104,6 +141,7 @@ export function useTimer() {
     isRunning,
     completedPomodoros,
     settings,
+    currentTag,
     toggleTimer,
     reset,
     resetPomodoroCount,

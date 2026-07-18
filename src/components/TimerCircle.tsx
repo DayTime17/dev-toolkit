@@ -1,10 +1,12 @@
+import { useTimerStore } from '../store/timerStore';
+
 interface TimerCircleProps {
   progress: number;
   timeDisplay: string;
   status: string;
 }
 
-const STATUS_COLORS = {
+const DEFAULT_COLORS = {
   focus: {
     primary: '#FF6B6B',
     secondary: '#C0392B',
@@ -23,7 +25,19 @@ const STATUS_COLORS = {
 };
 
 export function TimerCircle({ progress, timeDisplay, status }: TimerCircleProps) {
-  const colors = STATUS_COLORS[status as keyof typeof STATUS_COLORS];
+  const { settings } = useTimerStore();
+  
+  const statusKey = status as keyof typeof DEFAULT_COLORS;
+  const defaultColors = DEFAULT_COLORS[statusKey];
+  
+  const colors = settings.useCustomColors
+    ? {
+        primary: settings.customColors[`${status}Primary` as keyof typeof settings.customColors],
+        secondary: settings.customColors[`${status}Secondary` as keyof typeof settings.customColors],
+        glow: `${settings.customColors[`${status}Primary` as keyof typeof settings.customColors]}30`,
+      }
+    : defaultColors;
+  
   const radius = 120;
   const strokeWidth = 8;
   const normalizedRadius = radius - strokeWidth / 2;
