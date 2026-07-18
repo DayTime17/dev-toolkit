@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Play, Pause, RotateCcw, SkipForward } from 'lucide-react';
 import { playClickSound } from '../utils/audio';
 
@@ -14,57 +15,86 @@ export function TimerControls({
   onResetTime,
   onSkip,
 }: TimerControlsProps) {
+  const [activeButton, setActiveButton] = useState<string | null>(null);
+
   const handleToggle = () => {
     playClickSound();
+    setActiveButton('toggle');
     onToggle();
+    setTimeout(() => setActiveButton(null), 200);
   };
 
   const handleResetTime = () => {
     playClickSound();
+    setActiveButton('reset');
     onResetTime();
+    setTimeout(() => setActiveButton(null), 200);
   };
 
   const handleSkip = () => {
     playClickSound();
+    setActiveButton('skip');
     onSkip();
+    setTimeout(() => setActiveButton(null), 200);
   };
 
   return (
-    <div className="flex items-center gap-4">
-      {/* Reset time button */}
+    <div className="flex items-center gap-5">
       <button
         onClick={handleResetTime}
-        className="w-12 h-12 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 
-                   flex items-center justify-center text-white/60 hover:text-white
-                   hover:bg-white/10 hover:border-white/20 transition-all duration-200
-                   hover:scale-105 active:scale-95"
+        className={`group relative w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300
+                    ${activeButton === 'reset' ? 'scale-90' : 'hover:scale-105'}
+                    hover:bg-white/10`}
         aria-label="重置时间"
       >
-        <RotateCcw size={18} />
+        <div className="absolute inset-0 rounded-full bg-white/5 border border-white/10 transition-all duration-300 group-hover:border-white/20" />
+        <RotateCcw 
+          size={18} 
+          className="relative z-10 text-white/60 group-hover:text-white transition-colors duration-300" 
+        />
+        <div className="absolute inset-0 rounded-full bg-white/0 group-hover:bg-white/5 transition-all duration-300" />
       </button>
 
-      {/* Play/Pause button */}
       <button
         onClick={handleToggle}
-        className="w-16 h-16 rounded-full bg-gradient-to-br from-red-400 to-red-600 
-                   flex items-center justify-center text-white shadow-lg shadow-red-500/30
-                   hover:shadow-red-500/50 transition-all duration-200
-                   hover:scale-105 active:scale-95"
+        className={`group relative w-18 h-18 rounded-full flex items-center justify-center transition-all duration-300
+                    ${activeButton === 'toggle' ? 'scale-95' : 'hover:scale-105'}
+                    shadow-2xl`}
+        style={{
+          background: 'linear-gradient(135deg, #FF6B6B 0%, #FF8E8E 50%, #FFA0A0 100%)',
+          boxShadow: isRunning 
+            ? '0 0 30px rgba(255, 107, 107, 0.4), 0 10px 40px rgba(0, 0, 0, 0.3)' 
+            : '0 0 20px rgba(255, 107, 107, 0.3), 0 8px 30px rgba(0, 0, 0, 0.2)',
+        }}
         aria-label={isRunning ? '暂停' : '开始'}
       >
-        {isRunning ? <Pause size={24} fill="white" /> : <Play size={24} fill="white" className="ml-1" />}
+        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        {isRunning ? (
+          <Pause size={28} fill="white" className="relative z-10 text-white" />
+        ) : (
+          <Play size={28} fill="white" className="relative z-10 text-white ml-1" />
+        )}
+        <div 
+          className="absolute inset-0 rounded-full"
+          style={{
+            background: 'radial-gradient(circle at center, rgba(255,255,255,0.2) 0%, transparent 70%)',
+          }}
+        />
       </button>
 
-      {/* Skip button */}
       <button
         onClick={handleSkip}
-        className="w-12 h-12 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 
-                   flex items-center justify-center text-white/60 hover:text-white
-                   hover:bg-white/10 hover:border-white/20 transition-all duration-200
-                   hover:scale-105 active:scale-95"
+        className={`group relative w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300
+                    ${activeButton === 'skip' ? 'scale-90' : 'hover:scale-105'}
+                    hover:bg-white/10`}
         aria-label="跳到下一阶段"
       >
-        <SkipForward size={18} />
+        <div className="absolute inset-0 rounded-full bg-white/5 border border-white/10 transition-all duration-300 group-hover:border-white/20" />
+        <SkipForward 
+          size={18} 
+          className="relative z-10 text-white/60 group-hover:text-white transition-colors duration-300" 
+        />
+        <div className="absolute inset-0 rounded-full bg-white/0 group-hover:bg-white/5 transition-all duration-300" />
       </button>
     </div>
   );

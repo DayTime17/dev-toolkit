@@ -41,18 +41,23 @@ function EditRecordModal({ record, onSave, onClose }: EditRecordModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in-up"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-[#1E1E3A] rounded-2xl border border-white/10 shadow-2xl overflow-hidden"
+        className="w-full max-w-md bg-[#16162A] rounded-2xl border border-white/10 shadow-2xl overflow-hidden animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between p-6 border-b border-white/10">
-          <h3 className="text-lg font-medium text-white">编辑记录</h3>
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-400 to-purple-500 flex items-center justify-center">
+              <Edit2 size={16} className="text-white" />
+            </div>
+            <h3 className="text-lg font-medium text-white">编辑记录</h3>
+          </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"
+            className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"
           >
             <X size={16} />
           </button>
@@ -64,7 +69,7 @@ function EditRecordModal({ record, onSave, onClose }: EditRecordModalProps) {
             <input
               type="date"
               value={record.date}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white/70 focus:outline-none focus:border-white/30"
+              className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white/70 focus:outline-none focus:border-white/30 transition-all"
               disabled
             />
           </div>
@@ -75,7 +80,7 @@ function EditRecordModal({ record, onSave, onClose }: EditRecordModalProps) {
               type="time"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white/70 focus:outline-none focus:border-white/30"
+              className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white/70 focus:outline-none focus:border-white/30 transition-all"
             />
           </div>
 
@@ -85,7 +90,7 @@ function EditRecordModal({ record, onSave, onClose }: EditRecordModalProps) {
               type="time"
               value={endTime}
               onChange={(e) => setEndTime(e.target.value)}
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white/70 focus:outline-none focus:border-white/30"
+              className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white/70 focus:outline-none focus:border-white/30 transition-all"
             />
           </div>
 
@@ -97,7 +102,7 @@ function EditRecordModal({ record, onSave, onClose }: EditRecordModalProps) {
               onChange={(e) => setDuration(e.target.value)}
               min="1"
               max="120"
-              className="w-full px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white/70 focus:outline-none focus:border-white/30"
+              className="w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white/70 focus:outline-none focus:border-white/30 transition-all"
             />
           </div>
 
@@ -108,9 +113,9 @@ function EditRecordModal({ record, onSave, onClose }: EditRecordModalProps) {
                 <button
                   key={t}
                   onClick={() => setTag(t)}
-                  className={`px-3 py-1 rounded-full text-sm transition-all ${
+                  className={`px-3 py-1.5 rounded-full text-sm transition-all ${
                     tag === t
-                      ? 'bg-red-400 text-white'
+                      ? 'bg-red-400 text-white shadow-lg shadow-red-500/20'
                       : 'bg-white/10 text-white/70 hover:bg-white/20'
                   }`}
                 >
@@ -120,7 +125,7 @@ function EditRecordModal({ record, onSave, onClose }: EditRecordModalProps) {
               {!showTagInput ? (
                 <button
                   onClick={() => setShowTagInput(true)}
-                  className="px-3 py-1 rounded-full text-sm bg-white/5 text-white/40 hover:bg-white/10 hover:text-white/60 transition-all flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-full text-sm bg-white/5 text-white/40 hover:bg-white/10 hover:text-white/60 transition-all flex items-center gap-1"
                 >
                   <Plus size={14} />
                   <span>添加</span>
@@ -133,12 +138,12 @@ function EditRecordModal({ record, onSave, onClose }: EditRecordModalProps) {
                     onChange={(e) => setNewTag(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleAddTag()}
                     placeholder="新标签"
-                    className="px-3 py-1 rounded-full text-sm bg-white/5 border border-white/20 text-white/70 placeholder:text-white/30 focus:outline-none focus:border-white/40"
+                    className="px-3 py-1.5 rounded-full text-sm bg-white/5 border border-white/20 text-white/70 placeholder:text-white/30 focus:outline-none focus:border-white/40"
                     autoFocus
                   />
                   <button
                     onClick={handleAddTag}
-                    className="px-2 py-1 rounded-full text-sm bg-white/10 text-white/50 hover:text-white hover:bg-white/20 transition-all"
+                    className="px-2 py-1.5 rounded-full text-sm bg-white/10 text-white/50 hover:text-white hover:bg-white/20 transition-all"
                   >
                     <Check size={14} />
                   </button>
@@ -150,13 +155,13 @@ function EditRecordModal({ record, onSave, onClose }: EditRecordModalProps) {
           <div className="flex gap-3 pt-4">
             <button
               onClick={onClose}
-              className="flex-1 px-4 py-2 rounded-lg bg-white/10 text-white/70 hover:text-white hover:bg-white/20 transition-all"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-white/10 text-white/70 hover:text-white hover:bg-white/20 transition-all"
             >
               取消
             </button>
             <button
               onClick={handleSave}
-              className="flex-1 px-4 py-2 rounded-lg bg-red-400 text-white hover:bg-red-500 transition-all"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-400 to-red-500 text-white hover:shadow-lg hover:shadow-red-500/20 transition-all"
             >
               保存
             </button>
@@ -176,33 +181,33 @@ interface ConfirmDeleteModalProps {
 function ConfirmDeleteModal({ count, onConfirm, onCancel }: ConfirmDeleteModalProps) {
   return (
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in-up"
       onClick={onCancel}
     >
       <div
-        className="w-full max-w-sm bg-[#1E1E3A] rounded-2xl border border-white/10 shadow-2xl overflow-hidden"
+        className="w-full max-w-sm bg-[#16162A] rounded-2xl border border-white/10 shadow-2xl overflow-hidden animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6">
-          <div className="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center mx-auto mb-4">
-            <Trash2 size={24} className="text-red-400" />
+        <div className="p-8 text-center">
+          <div className="w-14 h-14 rounded-full bg-red-500/20 flex items-center justify-center mx-auto mb-4">
+            <Trash2 size={28} className="text-red-400" />
           </div>
-          <h3 className="text-lg font-medium text-white text-center mb-2">
+          <h3 className="text-lg font-medium text-white mb-2">
             确认删除
           </h3>
-          <p className="text-sm text-white/60 text-center mb-6">
+          <p className="text-sm text-white/60 mb-6">
             确定要删除{count > 1 ? `选中的 ${count} 条` : '这条'}记录吗？此操作无法撤销。
           </p>
           <div className="flex gap-3">
             <button
               onClick={onCancel}
-              className="flex-1 px-4 py-2 rounded-lg bg-white/10 text-white/70 hover:text-white hover:bg-white/20 transition-all"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-white/10 text-white/70 hover:text-white hover:bg-white/20 transition-all"
             >
               取消
             </button>
             <button
               onClick={onConfirm}
-              className="flex-1 px-4 py-2 rounded-lg bg-red-400 text-white hover:bg-red-500 transition-all"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-400 to-red-500 text-white hover:shadow-lg hover:shadow-red-500/20 transition-all"
             >
               删除
             </button>
@@ -336,11 +341,16 @@ export function PomodoroRecords() {
   const groupedRecords = groupRecordsByDate();
 
   const header = (
-    <div className="flex items-center justify-between p-6 border-b border-white/10 bg-[#1E1E3A]">
-      <h2 className="text-xl font-medium text-white">专注记录</h2>
+    <div className="flex items-center justify-between p-6 border-b border-white/10 bg-[#16162A]">
+      <div className="flex items-center gap-3">
+        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-blue-500 flex items-center justify-center">
+          <Clock size={16} className="text-white" />
+        </div>
+        <h2 className="text-lg font-medium text-white">专注记录</h2>
+      </div>
       <button
         onClick={handleClose}
-        className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"
+        className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all"
       >
         <X size={16} />
       </button>
@@ -360,7 +370,7 @@ export function PomodoroRecords() {
         minHeight={400}
         isModal={true}
         onClose={handleClose}
-        className="bg-[#1E1E3A] rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col"
+        className="bg-[#16162A] rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col"
         isActive={activeModal === 'records'}
         onActivate={() => setActiveModal('records')}
       >
@@ -376,7 +386,7 @@ export function PomodoroRecords() {
                 placeholder="搜索日期、时间、标签..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white/70 placeholder:text-white/30 focus:outline-none focus:border-white/30"
+                className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-white/70 placeholder:text-white/30 focus:outline-none focus:border-white/30 transition-all"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -385,12 +395,12 @@ export function PomodoroRecords() {
                 type="date"
                 value={selectedDate || ''}
                 onChange={(e) => setSelectedDate(e.target.value || null)}
-                className="flex-1 px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-white/70 text-sm focus:outline-none focus:border-white/30"
+                className="flex-1 px-3 py-2 bg-white/5 border border-white/10 rounded-xl text-white/70 text-sm focus:outline-none focus:border-white/30 transition-all"
               />
               {selectedDate && (
                 <button
                   onClick={() => setSelectedDate(null)}
-                  className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/20 transition-all"
+                  className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/20 transition-all"
                 >
                   <XIcon size={14} />
                 </button>
@@ -400,9 +410,9 @@ export function PomodoroRecords() {
               <Tag size={14} className="text-white/40 flex-shrink-0" />
               <button
                 onClick={() => setSelectedTag(null)}
-                className={`px-2 py-1 rounded-full text-xs transition-all ${
+                className={`px-2.5 py-1.5 rounded-full text-xs transition-all ${
                   selectedTag === null
-                    ? 'bg-red-400 text-white'
+                    ? 'bg-red-400 text-white shadow-lg shadow-red-500/20'
                     : 'bg-white/10 text-white/50 hover:bg-white/20'
                 }`}
               >
@@ -412,9 +422,9 @@ export function PomodoroRecords() {
                 <button
                   key={tag}
                   onClick={() => setSelectedTag(selectedTag === tag ? null : tag)}
-                  className={`px-2 py-1 rounded-full text-xs transition-all ${
+                  className={`px-2.5 py-1.5 rounded-full text-xs transition-all ${
                     selectedTag === tag
-                      ? 'bg-red-400 text-white'
+                      ? 'bg-red-400 text-white shadow-lg shadow-red-500/20'
                       : 'bg-white/10 text-white/50 hover:bg-white/20'
                   }`}
                 >
@@ -431,7 +441,7 @@ export function PomodoroRecords() {
               </span>
               <button
                 onClick={handleBatchDelete}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-all text-sm"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-all text-sm"
               >
                 <Trash2 size={14} />
                 <span>批量删除</span>
@@ -441,16 +451,17 @@ export function PomodoroRecords() {
 
           <div className="flex-1 overflow-y-auto p-4">
             {filteredRecords.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-12">
-                <Clock size={48} className="text-white/20 mb-4" />
+              <div className="flex flex-col items-center justify-center py-16">
+                <Clock size={56} className="text-white/10 mb-4" />
                 <p className="text-white/40 text-sm">暂无专注记录</p>
+                <p className="text-white/30 text-xs mt-1">开始你的第一个专注时段吧</p>
               </div>
             ) : (
               <div className="space-y-6">
                 {groupedRecords.map(({ date, items }) => (
                   <div key={date}>
                     <div className="flex items-center gap-2 mb-3">
-                      <div className="w-1 h-4 bg-red-400 rounded-full" />
+                      <div className="w-1.5 h-5 bg-gradient-to-b from-red-400 to-red-500 rounded-full" />
                       <span className="text-sm font-medium text-white/80">
                         {formatDate(date)}
                       </span>
@@ -462,18 +473,18 @@ export function PomodoroRecords() {
                       {items.map((record) => (
                         <div
                           key={record.id}
-                          className={`flex items-start gap-3 p-3 rounded-xl border transition-all ${
-                            selectedIds.includes(record.id)
+                          className={`group relative flex items-start gap-3 p-4 rounded-xl border transition-all duration-200 cursor-pointer
+                            ${selectedIds.includes(record.id)
                               ? 'bg-red-500/10 border-red-500/30'
-                              : 'bg-white/5 border-white/10 hover:border-white/20'
-                          }`}
+                              : 'bg-white/5 border-white/10 hover:border-white/20 hover:bg-white/8'
+                            }`}
+                          onClick={() => handleToggleSelect(record.id)}
                         >
                           <button
-                            onClick={() => handleToggleSelect(record.id)}
                             className={`mt-0.5 w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
                               selectedIds.includes(record.id)
                                 ? 'border-red-400 bg-red-400'
-                                : 'border-white/30 hover:border-white/50'
+                                : 'border-white/30 group-hover:border-white/50'
                             }`}
                           >
                             {selectedIds.includes(record.id) && (
@@ -487,7 +498,7 @@ export function PomodoroRecords() {
                               <span className="text-white/30">→</span>
                               <span className="text-white/70">{record.endTime}</span>
                             </div>
-                            <div className="flex items-center gap-2 mt-1">
+                            <div className="flex items-center gap-2 mt-1.5">
                               <span className="text-xs text-white/50">
                                 {formatDuration(record.duration)}
                               </span>
@@ -499,16 +510,22 @@ export function PomodoroRecords() {
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-1">
+                          <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                             <button
-                              onClick={() => setEditingRecord(record)}
-                              className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/20 transition-all"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setEditingRecord(record);
+                              }}
+                              className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/20 transition-all"
                             >
                               <Edit2 size={14} />
                             </button>
                             <button
-                              onClick={() => handleDelete(record.id)}
-                              className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-white/50 hover:text-red-400 hover:bg-red-500/20 transition-all"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleDelete(record.id);
+                              }}
+                              className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-white/50 hover:text-red-400 hover:bg-red-500/20 transition-all"
                             >
                               <Trash2 size={14} />
                             </button>
@@ -526,7 +543,7 @@ export function PomodoroRecords() {
             <div className="px-4 py-3 border-t border-white/10">
               <button
                 onClick={handleSelectAll}
-                className="w-full flex items-center justify-center gap-2 py-2 rounded-lg bg-white/5 text-white/50 hover:text-white hover:bg-white/10 transition-all text-sm"
+                className="w-full flex items-center justify-center gap-2 py-2 rounded-xl bg-white/5 text-white/50 hover:text-white hover:bg-white/10 transition-all text-sm"
               >
                 <input
                   type="checkbox"
