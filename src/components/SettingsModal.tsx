@@ -28,7 +28,7 @@ export function SettingsModal() {
 
   if (!showSettings) return null;
 
-  const position = componentPositions.settingsModal || { x: 50, y: 50, width: 500 };
+  const position = componentPositions.settingsModal || { x: 50, y: 50, width: 520 };
 
   const handleClose = () => {
     playClickSound();
@@ -42,18 +42,23 @@ export function SettingsModal() {
   };
 
   const header = (
-    <div className="flex items-center justify-between p-6 border-b border-white/10 bg-[#16162A]">
+    <div className="flex items-center justify-between p-6 border-b border-white/8 bg-[#0F0F1A]/80 backdrop-blur-xl">
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-red-400 to-red-500 flex items-center justify-center">
-          <Palette size={16} className="text-white" />
+        <div 
+          className="w-9 h-9 rounded-xl bg-gradient-to-br from-red-400 via-purple-400 to-pink-400 flex items-center justify-center shadow-lg shadow-red-500/15"
+          style={{
+            background: 'linear-gradient(135deg, #FF7B7B 0%, #A78BFA 50%, #F472B6 100%)',
+          }}
+        >
+          <Palette size={18} className="text-white" />
         </div>
         <h2 className="text-lg font-medium text-white">设置</h2>
       </div>
       <button
         onClick={handleClose}
-        className="group w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all duration-200"
+        className="group w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-all duration-300"
       >
-        <X size={16} />
+        <X size={18} />
       </button>
     </div>
   );
@@ -66,18 +71,18 @@ export function SettingsModal() {
       header={header}
       draggable={true}
       resizable={true}
-      minWidth={320}
-      minHeight={400}
+      minWidth={340}
+      minHeight={420}
       isModal={true}
       onClose={handleClose}
-      className="bg-[#16162A] rounded-2xl border border-white/10 shadow-2xl overflow-hidden"
+      className="bg-[#0F0F1A] rounded-2xl border border-white/8 shadow-2xl overflow-hidden"
       isActive={activeModal === 'settings'}
       onActivate={() => setActiveModal('settings')}
     >
-      <div className="p-6 space-y-6 overflow-y-auto" style={{ maxHeight: 'calc(95vh - 80px)' }}>
+      <div className="p-6 space-y-6 overflow-y-auto" style={{ maxHeight: 'calc(95vh - 90px)' }}>
         <div className="space-y-4">
-          <div className="flex items-center gap-2 text-white/60 text-sm">
-            <Timer size={14} />
+          <div className="flex items-center gap-2.5 text-white/50 text-sm">
+            <Timer size={15} />
             <span>时间设置（分钟）</span>
           </div>
 
@@ -94,9 +99,9 @@ export function SettingsModal() {
               onChange={(e) =>
                 updateSettings({ focusDuration: Number(e.target.value) })
               }
-              className="w-full h-2 bg-white/10 rounded-full appearance-none cursor-pointer"
+              className="w-full h-2 bg-white/6 rounded-full appearance-none cursor-pointer"
               style={{
-                background: `linear-gradient(to right, #FF6B6B 0%, #FF6B6B ${(settings.focusDuration / 60) * 100}%, rgba(255,255,255,0.1) ${(settings.focusDuration / 60) * 100}%, rgba(255,255,255,0.1) 100%)`,
+                background: `linear-gradient(to right, #FF7B7B 0%, #FF7B7B ${(settings.focusDuration / 60) * 100}%, rgba(255,255,255,0.06) ${(settings.focusDuration / 60) * 100}%, rgba(255,255,255,0.06) 100%)`,
               }}
             />
           </div>
@@ -114,9 +119,9 @@ export function SettingsModal() {
               onChange={(e) =>
                 updateSettings({ shortBreakDuration: Number(e.target.value) })
               }
-              className="w-full h-2 bg-white/10 rounded-full appearance-none cursor-pointer"
+              className="w-full h-2 bg-white/6 rounded-full appearance-none cursor-pointer"
               style={{
-                background: `linear-gradient(to right, #27AE60 0%, #27AE60 ${(settings.shortBreakDuration / 30) * 100}%, rgba(255,255,255,0.1) ${(settings.shortBreakDuration / 30) * 100}%, rgba(255,255,255,0.1) 100%)`,
+                background: `linear-gradient(to right, #34D399 0%, #34D399 ${(settings.shortBreakDuration / 30) * 100}%, rgba(255,255,255,0.06) ${(settings.shortBreakDuration / 30) * 100}%, rgba(255,255,255,0.06) 100%)`,
               }}
             />
           </div>
@@ -134,31 +139,36 @@ export function SettingsModal() {
               onChange={(e) =>
                 updateSettings({ longBreakDuration: Number(e.target.value) })
               }
-              className="w-full h-2 bg-white/10 rounded-full appearance-none cursor-pointer"
+              className="w-full h-2 bg-white/6 rounded-full appearance-none cursor-pointer"
               style={{
-                background: `linear-gradient(to right, #1ABC9C 0%, #1ABC9C ${(settings.longBreakDuration / 45) * 100}%, rgba(255,255,255,0.1) ${(settings.longBreakDuration / 45) * 100}%, rgba(255,255,255,0.1) 100%)`,
+                background: `linear-gradient(to right, #2DD4BF 0%, #2DD4BF ${(settings.longBreakDuration / 45) * 100}%, rgba(255,255,255,0.06) ${(settings.longBreakDuration / 45) * 100}%, rgba(255,255,255,0.06) 100%)`,
               }}
             />
           </div>
         </div>
 
-        <div className="space-y-4 pt-2 border-t border-white/10">
+        <div className="space-y-4 pt-2 border-t border-white/6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-white/60 text-sm">
-              <Palette size={14} />
+            <div className="flex items-center gap-2.5 text-white/50 text-sm">
+              <Palette size={15} />
               <span>自定义颜色</span>
             </div>
             <button
               onClick={() =>
                 updateSettings({ useCustomColors: !settings.useCustomColors })
               }
-              className={`relative w-12 h-6 rounded-full transition-all duration-300 ${
-                settings.useCustomColors ? 'bg-gradient-to-r from-red-400 to-purple-500' : 'bg-white/10'
+              className={`relative w-13 h-6.5 rounded-full transition-all duration-300 ${
+                settings.useCustomColors 
+                  ? 'bg-gradient-to-r from-red-400 via-purple-400 to-pink-400' 
+                  : 'bg-white/8'
               }`}
+              style={{
+                boxShadow: settings.useCustomColors ? '0 0 16px rgba(255, 123, 123, 0.3)' : 'none',
+              }}
             >
               <div
-                className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-md transition-all duration-300 ${
-                  settings.useCustomColors ? 'translate-x-6' : 'translate-x-0.5'
+                className={`absolute top-0.5 w-5.5 h-5.5 rounded-full bg-white shadow-md transition-all duration-300 ${
+                  settings.useCustomColors ? 'translate-x-7' : 'translate-x-0.5'
                 }`}
               />
             </button>
@@ -171,7 +181,7 @@ export function SettingsModal() {
                   key={key}
                   className="space-y-1.5"
                 >
-                  <label className="text-xs text-white/60">
+                  <label className="text-xs text-white/50">
                     {COLOR_LABELS[key].label}
                   </label>
                   <div className="flex items-center gap-2">
@@ -179,13 +189,13 @@ export function SettingsModal() {
                       type="color"
                       value={settings.customColors[key]}
                       onChange={(e) => handleColorChange(key, e.target.value)}
-                      className="w-8 h-8 rounded-lg cursor-pointer border border-white/10 bg-transparent"
+                      className="w-8 h-8 rounded-lg cursor-pointer border border-white/8 bg-transparent"
                     />
                     <input
                       type="text"
                       value={settings.customColors[key]}
                       onChange={(e) => handleColorChange(key, e.target.value)}
-                      className="flex-1 px-3 py-1.5 text-xs bg-white/5 border border-white/10 rounded-lg text-white/70 focus:outline-none focus:border-white/30 transition-all"
+                      className="flex-1 px-3 py-1.5 text-xs bg-white/5 border border-white/8 rounded-lg text-white/70 focus:outline-none focus:border-white/25 transition-all"
                     />
                   </div>
                 </div>
@@ -194,39 +204,43 @@ export function SettingsModal() {
           )}
         </div>
 
-        <div className="flex items-center justify-between py-3 border-t border-white/10">
-          <div className="flex items-center gap-2 text-white/70 text-sm">
-            {settings.soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
+        <div className="flex items-center justify-between py-3 border-t border-white/6">
+          <div className="flex items-center gap-2.5 text-white/70 text-sm">
+            {settings.soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
             <span>提示音效</span>
           </div>
           <button
             onClick={() => updateSettings({ soundEnabled: !settings.soundEnabled })}
-            className={`relative w-12 h-6 rounded-full transition-all duration-300 ${
-              settings.soundEnabled ? 'bg-gradient-to-r from-red-400 to-purple-500' : 'bg-white/10'
+            className={`relative w-13 h-6.5 rounded-full transition-all duration-300 ${
+              settings.soundEnabled 
+                ? 'bg-gradient-to-r from-red-400 via-purple-400 to-pink-400' 
+                : 'bg-white/8'
             }`}
           >
             <div
-              className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-md transition-all duration-300 ${
-                settings.soundEnabled ? 'translate-x-6' : 'translate-x-0.5'
+              className={`absolute top-0.5 w-5.5 h-5.5 rounded-full bg-white shadow-md transition-all duration-300 ${
+                settings.soundEnabled ? 'translate-x-7' : 'translate-x-0.5'
               }`}
             />
           </button>
         </div>
 
-        <div className="flex items-center justify-between py-3 border-t border-white/10">
-          <div className="flex items-center gap-2 text-white/70 text-sm">
-            <ArrowRight size={14} />
+        <div className="flex items-center justify-between py-3 border-t border-white/6">
+          <div className="flex items-center gap-2.5 text-white/70 text-sm">
+            <ArrowRight size={15} />
             <span>自动切换下一阶段</span>
           </div>
           <button
             onClick={() => updateSettings({ autoNext: !settings.autoNext })}
-            className={`relative w-12 h-6 rounded-full transition-all duration-300 ${
-              settings.autoNext ? 'bg-gradient-to-r from-red-400 to-purple-500' : 'bg-white/10'
+            className={`relative w-13 h-6.5 rounded-full transition-all duration-300 ${
+              settings.autoNext 
+                ? 'bg-gradient-to-r from-red-400 via-purple-400 to-pink-400' 
+                : 'bg-white/8'
             }`}
           >
             <div
-              className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-md transition-all duration-300 ${
-                settings.autoNext ? 'translate-x-6' : 'translate-x-0.5'
+              className={`absolute top-0.5 w-5.5 h-5.5 rounded-full bg-white shadow-md transition-all duration-300 ${
+                settings.autoNext ? 'translate-x-7' : 'translate-x-0.5'
               }`}
             />
           </button>
@@ -237,10 +251,10 @@ export function SettingsModal() {
             playClickSound();
             toggleWallpaperSettings(true);
           }}
-          className="w-full flex items-center justify-between py-3 border-t border-white/10 hover:bg-white/5 transition-all duration-200 group"
+          className="w-full flex items-center justify-between py-3.5 border-t border-white/6 hover:bg-white/4 transition-all duration-300 group"
         >
-          <div className="flex items-center gap-2 text-white/70 text-sm">
-            <Image size={14} />
+          <div className="flex items-center gap-2.5 text-white/70 text-sm">
+            <Image size={15} />
             <span>自定义壁纸</span>
           </div>
           <span className="text-white/30 group-hover:text-white/50 transition-colors text-sm">→</span>
@@ -251,10 +265,10 @@ export function SettingsModal() {
             playClickSound();
             resetComponentPositions();
           }}
-          className="w-full flex items-center justify-between py-3 border-t border-white/10 hover:bg-white/5 transition-all duration-200 group"
+          className="w-full flex items-center justify-between py-3.5 border-t border-white/6 hover:bg-white/4 transition-all duration-300 group"
         >
-          <div className="flex items-center gap-2 text-white/70 text-sm">
-            <RotateCcw size={14} />
+          <div className="flex items-center gap-2.5 text-white/70 text-sm">
+            <RotateCcw size={15} />
             <span>重置组件位置</span>
           </div>
           <span className="text-white/30 group-hover:text-white/50 transition-colors text-sm">→</span>
