@@ -202,6 +202,27 @@ export function SettingsModal() {
               ))}
             </div>
           )}
+
+          <div className="space-y-3 pt-2">
+            <div className="flex justify-between text-sm">
+              <span className="text-white/70">发光亮度</span>
+              <span className="text-white/50 font-medium">{Math.round(settings.glowIntensity * 100)}%</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={settings.glowIntensity}
+              onChange={(e) =>
+                updateSettings({ glowIntensity: Number(e.target.value) })
+              }
+              className="w-full h-2 bg-white/6 rounded-full appearance-none cursor-pointer"
+              style={{
+                background: `linear-gradient(to right, #8B5CF6 0%, #8B5CF6 ${settings.glowIntensity * 100}%, rgba(255,255,255,0.06) ${settings.glowIntensity * 100}%, rgba(255,255,255,0.06) 100%)`,
+              }}
+            />
+          </div>
         </div>
 
         <div className="flex items-center justify-between py-3 border-t border-white/6">

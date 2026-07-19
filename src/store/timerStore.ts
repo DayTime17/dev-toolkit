@@ -33,6 +33,7 @@ export interface TimerSettings {
   useCustomWallpaper: boolean;
   customWallpaper: string;
   selectedWallpaper: string;
+  glowIntensity: number;
 }
 
 export interface ComponentPosition {
@@ -43,16 +44,16 @@ export interface ComponentPosition {
 }
 
 export const DEFAULT_COMPONENT_POSITIONS: Record<string, ComponentPosition> = {
-  statusBadge: { x: 50, y: 100 },
-  timerCircle: { x: 50, y: 50 },
+  statusBadge: { x: 50, y: 10 },
+  timerCircle: { x: 50, y: 40 },
   timerControls: { x: 50, y: 70 },
-  pomodoroCounter: { x: 50, y: 85 },
-  recordsButton: { x: 20, y: 20 },
-  settingsButton: { x: 90, y: 20 },
-  settingsModal: { x: 50, y: 50, width: 500 },
-  recordsModal: { x: 50, y: 50, width: 600 },
+  pomodoroCounter: { x: 50, y: 82 },
+  recordsButton: { x: 8, y: 8 },
+  settingsButton: { x: 92, y: 8 },
+  settingsModal: { x: 50, y: 50, width: 520 },
+  recordsModal: { x: 50, y: 50, width: 620 },
   wallpaperModal: { x: 50, y: 50, width: 500 },
-  tagSelector: { x: 50, y: 80 },
+  tagSelector: { x: 50, y: 96 },
 };
 
 const MODAL_COMPONENTS = ['settingsModal', 'recordsModal', 'wallpaperModal'];
@@ -119,6 +120,7 @@ const DEFAULT_SETTINGS: TimerSettings = {
   useCustomWallpaper: false,
   customWallpaper: '',
   selectedWallpaper: '',
+  glowIntensity: 0.35,
 };
 
 export const DEFAULT_WALLPAPERS = [
@@ -323,7 +325,16 @@ export const useTimerStore = create<TimerState>()(
       name: 'pomodoro-timer-storage-v2',
       merge: (persistedState: Partial<TimerState>, currentState: TimerState) => {
         if (persistedState.componentPositions) {
-          persistedState.componentPositions = fixComponentPositions(persistedState.componentPositions);
+          const oldPositions = persistedState.componentPositions;
+          if (
+            oldPositions.statusBadge?.y !== DEFAULT_COMPONENT_POSITIONS.statusBadge.y ||
+            oldPositions.timerCircle?.y !== DEFAULT_COMPONENT_POSITIONS.timerCircle.y ||
+            oldPositions.timerControls?.y !== DEFAULT_COMPONENT_POSITIONS.timerControls.y
+          ) {
+            persistedState.componentPositions = DEFAULT_COMPONENT_POSITIONS;
+          } else {
+            persistedState.componentPositions = fixComponentPositions(persistedState.componentPositions);
+          }
         }
         return { ...currentState, ...persistedState };
       },

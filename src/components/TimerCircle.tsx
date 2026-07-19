@@ -9,38 +9,56 @@ interface TimerCircleProps {
 const DEFAULT_COLORS = {
   focus: {
     primary: '#FF7B7B',
+    secondary: '#FFA0A0',
     glow: 'rgba(255, 123, 123, 0.35)',
     gradient: ['#FF7B7B', '#FFA0A0', '#FFB8B8'],
   },
   shortBreak: {
     primary: '#34D399',
+    secondary: '#6EE7B7',
     glow: 'rgba(52, 211, 153, 0.35)',
     gradient: ['#34D399', '#6EE7B7', '#A7F3D0'],
   },
   longBreak: {
     primary: '#2DD4BF',
+    secondary: '#5EEAD4',
     glow: 'rgba(45, 212, 191, 0.35)',
     gradient: ['#2DD4BF', '#5EEAD4', '#99F6E4'],
   },
 };
+
+function hexToRgba(hex: string, alpha: number): string {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
 
 export function TimerCircle({ progress, timeDisplay, status }: TimerCircleProps) {
   const { settings, isRunning } = useTimerStore();
   
   const statusKey = status as keyof typeof DEFAULT_COLORS;
   const defaultColors = DEFAULT_COLORS[statusKey];
+  const glowIntensity = settings.glowIntensity || 0.35;
   
   const colors = settings.useCustomColors
     ? {
         primary: settings.customColors[`${status}Primary` as keyof typeof settings.customColors],
-        glow: `${settings.customColors[`${status}Primary` as keyof typeof settings.customColors]}59`,
+        secondary: settings.customColors[`${status}Secondary` as keyof typeof settings.customColors],
+        glow: hexToRgba(
+          settings.customColors[`${status}Primary` as keyof typeof settings.customColors],
+          glowIntensity
+        ),
         gradient: [
           settings.customColors[`${status}Primary` as keyof typeof settings.customColors],
           settings.customColors[`${status}Secondary` as keyof typeof settings.customColors],
           settings.customColors[`${status}Primary` as keyof typeof settings.customColors],
         ],
       }
-    : defaultColors;
+    : {
+        ...defaultColors,
+        glow: hexToRgba(defaultColors.primary, glowIntensity),
+      };
   
   const radius = 140;
   const strokeWidth = 8;
